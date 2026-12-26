@@ -26,6 +26,16 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.lights-service.ef60
 
+# Touchscreen: the configuration the mXT540S keeps in its NVRAM, and those
+# of the glove and pen modes
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/touch/maxtouch-mode1.cfg:$(TARGET_COPY_OUT_VENDOR)/firmware/maxtouch-mode1.cfg \
+    $(LOCAL_PATH)/touch/maxtouch-mode2-text.cfg:$(TARGET_COPY_OUT_VENDOR)/firmware/maxtouch-mode2-text.cfg \
+    $(LOCAL_PATH)/touch/maxtouch-mode2.cfg:$(TARGET_COPY_OUT_VENDOR)/firmware/maxtouch-mode2.cfg \
+    $(LOCAL_PATH)/touch/maxtouch-mode3-text.cfg:$(TARGET_COPY_OUT_VENDOR)/firmware/maxtouch-mode3-text.cfg \
+    $(LOCAL_PATH)/touch/maxtouch-mode3.cfg:$(TARGET_COPY_OUT_VENDOR)/firmware/maxtouch-mode3.cfg \
+    $(LOCAL_PATH)/touch/maxtouch.cfg:$(TARGET_COPY_OUT_VENDOR)/firmware/maxtouch.cfg
+
 # NFC: the configuration of the PN547 of the vendor ROM
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/libnfc-nci.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-nci.conf \
