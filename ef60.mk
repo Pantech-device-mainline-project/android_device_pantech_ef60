@@ -47,6 +47,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     PenMode \
     vendor.lineage.touch@1.0-service.pantech
+PRODUCT_SOONG_NAMESPACES += \
+    $(LOCAL_PATH)/PenMode
 
 # NFC: the configuration of the PN547 of the vendor ROM
 PRODUCT_COPY_FILES += \
