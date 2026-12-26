@@ -9,6 +9,9 @@
      with the loudspeaker, on LINEOUT2 and LINEOUT4 from interpolator RX5.
      The kernel only powers them with the case on and enabled. As in the
      Pantech firmware, calls only use the loudspeaker.
+
+     The phone has no top microphone (ADC4): the bottom one (ADC3) takes its
+     place, and calls get the processing for one microphone.
 -->
 <audiohal>
     <mixer card="0">
@@ -21,6 +24,24 @@
         </init>
     </mixer>
 
+    <device name="global">
+        <path name="voice_in_en">
+            <ctl name="SLIM TX8 MUX" val="DEC4"/>
+            <ctl name="DEC3 MUX" val="ZERO"/>
+        </path>
+        <path name="voip_in_en">
+            <ctl name="SLIM TX8 MUX" val="DEC4"/>
+            <ctl name="DEC3 MUX" val="ZERO"/>
+        </path>
+    </device>
+
+    <device name="back mic">
+        <path name="on">
+            <ctl name="SLIM TX8 MUX" val="DEC4"/>
+            <ctl name="DEC3 MUX" val="ZERO"/>
+        </path>
+    </device>
+
     <device name="speaker">
         <path name="on">
             <ctl name="RX5 MIX1 INP1" val="RX1"/>
@@ -31,6 +52,24 @@
     </device>
 
     <stream name="global" type="hw" dir="out">
+        <set name="voice acdb earpiece" val="7,4"/>
+        <set name="voice acdb speaker" val="14,11"/>
+
+        <usecase name="call mics">
+            <case name="handset">
+                <ctl name="SLIM TX7 MUX" val="DEC4"/>
+                <ctl name="DEC4 MUX" val="ADC3"/>
+            </case>
+            <case name="speaker">
+                <ctl name="SLIM TX7 MUX" val="DEC4"/>
+                <ctl name="DEC4 MUX" val="ADC3"/>
+            </case>
+            <case name="off">
+                <ctl name="SLIM TX7 MUX" val="DEC4"/>
+                <ctl name="DEC4 MUX" val="ADC3"/>
+            </case>
+        </usecase>
+
         <usecase name="call">
             <case name="on">
                 <ctl name="RX5 Digital Volume" val="0"/>
