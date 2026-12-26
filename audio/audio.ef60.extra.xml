@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!--
+     Added to audio.msm8974.xml: the piezo speaker of the sound case plays
+     with the loudspeaker, on LINEOUT2 and LINEOUT4 from interpolator RX5.
+     The kernel only powers them with the case on and enabled. As in the
+     Pantech firmware, calls only use the loudspeaker.
+-->
+<audiohal>
+    <mixer card="0">
+        <init>
+            <ctl name="RX5 MIX1 INP1" val="ZERO"/>
+            <ctl name="RDAC7 MUX" val="DEM5_INV"/>
+            <ctl name="RX5 Digital Volume" val="84"/>
+            <ctl name="LINEOUT2 Volume" val="20"/>
+            <ctl name="LINEOUT4 Volume" val="20"/>
+        </init>
+    </mixer>
+
+    <device name="speaker">
+        <path name="on">
+            <ctl name="RX5 MIX1 INP1" val="RX1"/>
+        </path>
+        <path name="off">
+            <ctl name="RX5 MIX1 INP1" val="ZERO"/>
+        </path>
+    </device>
+
+    <stream name="global" type="hw" dir="out">
+        <usecase name="call">
+            <case name="on">
+                <ctl name="RX5 Digital Volume" val="0"/>
+            </case>
+            <case name="off">
+                <ctl name="RX5 Digital Volume" val="84"/>
+            </case>
+        </usecase>
+    </stream>
+</audiohal>

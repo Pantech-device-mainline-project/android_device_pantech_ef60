@@ -17,6 +17,16 @@ DEVICE_PACKAGE_OVERLAYS += \
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.lineage.build.vendor_security_patch=2016-09-01
 
+# Audio: the piezo speaker of the sound case, added to the common mixer
+# paths, and its switch in the sound settings
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/audio/audio.ef60.extra.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio.ef60.extra.xml \
+    $(LOCAL_PATH)/audio/init.sound_case.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.sound_case.rc
+PRODUCT_PACKAGES += \
+    SoundCase
+PRODUCT_SOONG_NAMESPACES += \
+    $(LOCAL_PATH)/SoundCase
+
 # Keylayout: the touch keys of the touchscreen
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/Atmel_maXTouch_Touchscreen.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Atmel_maXTouch_Touchscreen.kl

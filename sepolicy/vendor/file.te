@@ -1,0 +1,2 @@
+# The sound case: whether it is on, and its switch
+type sysfs_sound_case, fs_type, sysfs_type;

@@ -1,0 +1,1 @@
+genfscon sysfs /devices/platform/sound/sound_case	u:object_r:sysfs_sound_case:s0

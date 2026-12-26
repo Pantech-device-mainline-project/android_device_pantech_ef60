@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="sound_case_title">Use sound case</string>
+    <string name="sound_case_summary_on">Plays through the speaker of the case too</string>
+    <string name="sound_case_summary_off">Put the sound case on to use it</string>
+</resources>

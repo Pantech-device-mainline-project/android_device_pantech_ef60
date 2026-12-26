@@ -1,0 +1,7 @@
+# The switch of the sound case in the sound settings, for the kernel. The
+# sound card may only come up after the persistent properties.
+on property:persist.vendor.audio.sound_case=*
+    write /sys/devices/platform/sound/sound_case_enable ${persist.vendor.audio.sound_case}
+
+on property:sys.boot_completed=1 && property:persist.vendor.audio.sound_case=*
+    write /sys/devices/platform/sound/sound_case_enable ${persist.vendor.audio.sound_case}

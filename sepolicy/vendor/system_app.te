@@ -1,0 +1,4 @@
+# The sound case app: its switch, and the events of the case
+set_prop(system_app, vendor_sound_case_prop)
+allow system_app sysfs_sound_case:file r_file_perms;
+allow system_app self:netlink_kobject_uevent_socket { create bind getopt read setopt };
