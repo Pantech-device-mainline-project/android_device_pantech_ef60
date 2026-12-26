@@ -42,6 +42,12 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/touch/maxtouch-mode3.cfg:$(TARGET_COPY_OUT_VENDOR)/firmware/maxtouch-mode3.cfg \
     $(LOCAL_PATH)/touch/maxtouch.cfg:$(TARGET_COPY_OUT_VENDOR)/firmware/maxtouch.cfg
 
+# Touch: high sensitivity and the pen mode, switched on in the display
+# settings
+PRODUCT_PACKAGES += \
+    PenMode \
+    vendor.lineage.touch@1.0-service.pantech
+
 # NFC: the configuration of the PN547 of the vendor ROM
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/libnfc-nci.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-nci.conf \
