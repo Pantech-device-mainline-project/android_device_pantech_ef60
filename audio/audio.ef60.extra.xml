@@ -15,7 +15,7 @@
         <init>
             <ctl name="RX5 MIX1 INP1" val="ZERO"/>
             <ctl name="RDAC7 MUX" val="DEM5_INV"/>
-            <ctl name="RX5 Digital Volume" val="84"/>
+            <ctl name="RX5 Digital Volume" val="90"/>
             <ctl name="LINEOUT2 Volume" val="20"/>
             <ctl name="LINEOUT4 Volume" val="20"/>
         </init>
@@ -36,7 +36,7 @@
                 <ctl name="RX5 Digital Volume" val="0"/>
             </case>
             <case name="off">
-                <ctl name="RX5 Digital Volume" val="84"/>
+                <ctl name="RX5 Digital Volume" val="90"/>
             </case>
         </usecase>
     </stream>
