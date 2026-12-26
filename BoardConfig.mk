@@ -21,9 +21,6 @@ PLATFORM_PATH := device/pantech/ef60
 # Assert
 TARGET_OTA_ASSERT_DEVICE := ef62l,ef60s,ef61k,ef60
 
-# Bluetooth
-BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(PLATFORM_PATH)/bluetooth
-
 # Kernel
 TARGET_KERNEL_CONFIG := LineageOS_ef60_defconfig
 
